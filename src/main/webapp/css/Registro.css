@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Animaciones globales de página */
+@keyframes fadeInPage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+@keyframes fadeOutPage {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f5f7; /* Gris claro moderno por defecto */
+    color: #333;
+    gap: 30px;
+    padding-top: 120px;
+    
+    /* Transición de entrada por defecto al cargar la página */
+    animation: fadeInPage 0.4s ease-in-out forwards;
+}
+
+/* Solo las vistas con esta clase (ej: Login/Registro) tendrán la foto */
+body.bg-photo {
+    background-image: url("../img/salesianos2.jpg");
+    background-size: cover;
+    background-attachment: fixed;
+    background-color: transparent;
+}
+
+/* El JS añade esta clase justo antes de cambiar de página */
+body.fade-out {
+    animation: fadeOutPage 0.3s ease-in-out forwards;
+}
+
+.divTitle {
+    background-color: #c70303;
+    width: 100%;
+    height: 100px;
+    border-radius: 0;
+    margin-bottom: 0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+}
+
+.divTitle img {
+    position: absolute;
+    left: 30px;
+    top:50%;
+    transform: translateY(-50%);
+    max-width: 150px;
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+ 
+.divTitle h1 {
+    color: rgb(255, 255, 255);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+
+.container {
+    background: rgba(238, 218, 218, 0.462);
+    width: 100%;
+    max-width: 450px;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    position: relative;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    position: relative;
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 14px;
+    padding: 6px;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 11px 0;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    background: transparent;
+    border-radius: 10px;
+    border: none;
+    transition: background 0.25s ease, color 0.25s ease,
+    transform 0.15s ease, box-shadow 0.25s ease;
+    user-select: none;
+}
+
+/* Hover sobre pestaña inactiva */
+.tab:not(.active):hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Press sobre pestaña inactiva */
+.tab:not(.active):active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Pestaña activa - Login (rojo) */
+.show-login .tab#tab-login,
+.show-register .tab#tab-register {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.show-login .tab#tab-login {
+    background: #c70303;
+    box-shadow: 0 6px 18px rgba(199, 3, 3, 0.5);
+}
+
+/* Pestaña activa - Registro (azul) */
+.show-register .tab#tab-register {
+    background: #c70303;
+    box-shadow: 0 6px 18px rgba(26, 86, 219, 0.5);
+}
+
+/* Hover sobre pestaña activa */
+.show-login .tab#tab-login:hover {
+    background: #8b0000;
+}
+
+.show-register .tab#tab-register:hover {
+    background: #c70303;
+}
+
+/* Press sobre pestaña activa */
+.tab.active:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.tab-indicator {
+    display: none;
+}
+
+.forms-wrapper {
+    position: relative;
+    width: 200%;
+    display: flex;
+    transition: transform 0.4s ease-in-out;
+}
+
+.form-section {
+    width: 50%;
+    padding: 0 5px;
+    transition: opacity 0.3s ease;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    color: #000000;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #f9f9fa;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #000000;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.1);
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.row .input-group {
+    flex: 1;
+}
+
+/* Botón base (pestaña Login - rojo) */
+button.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: #c70303;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    margin-top: 10px;
+}
+
+/* Hover en pestaña Login → rojo más oscuro */
+.show-login button.submit-btn:hover {
+    background: #8b0000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(199, 3, 3, 0.45);
+}
+
+/* Botón en pestaña Registro → azul */
+.show-register button.submit-btn {
+    background: #c70303;
+}
+
+/* Hover en pestaña Registro → azul más oscuro */
+.show-register button.submit-btn:hover {
+    background: #c70303;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(26, 86, 219, 0.45);
+}
+
+button.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* State Classes */
+.show-register .forms-wrapper {
+    transform: translateX(-50%);
+}
+
+.show-register .tab-indicator {
+    transform: translateX(100%);
+}
+
+.show-register #login-form-section {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.show-login #register-form-section {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.show-login #login-form-section {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.show-register #register-form-section {
+    opacity: 1;
+    pointer-events: all;
+}
+@media (max-width: 768px) {
+  .divTitle {
+    flex-direction: column;
+    align-items: center;    
+  }
+
+
+  .divTitle h1 {
+    position: static;
+    transform: none;
+    text-align: center;
+    font-size: 20px;
+  }
+}

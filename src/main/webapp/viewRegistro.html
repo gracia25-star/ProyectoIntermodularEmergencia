@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso / Registro</title>
+    <link rel="icon" href="img/logo-salesianos2.png" type="image/png">
+    <!-- Enlazado con el archivo CSS -->
+    <link rel="stylesheet" href="css/Registro.css">
+</head>
+
+<body class="bg-photo">
+    <div class="divTitle">
+        <img src="img/SalesianosBaner.jpg" alt="Logo">
+        <div>
+            <h1 class="main-title">Edu-Gestión</h1>
+        </div>
+    </div>
+
+
+    <div class="container show-login" id="main-container">
+        <h2 style="text-align: center; color: #333; margin-top: 1rem;">Acceso</h2>
+        <div class="forms-wrapper">
+            <!-- Login Form -->
+            <div class="form-section" id="login-form-section" style="transform: translateX(0); opacity: 1; z-index: 1;">
+                <form action="LoginServlet" method="POST">
+                    <div class="input-group">
+                        <label for="login-username">Usuario</label>
+                        <input type="text" id="login-username" name="usuario" placeholder="Tu usuario" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" name="contrasena" placeholder="Tu contraseña"
+                            required>
+                    </div>
+                    <button type="submit" class="submit-btn">Ingresar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enlazado con el archivo JS -->
+    <script src="js/Registro.js"></script>
+</body>
+
+</html>

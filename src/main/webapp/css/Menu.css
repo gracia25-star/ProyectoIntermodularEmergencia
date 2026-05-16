@@ -1,0 +1,323 @@
+/* ===== MENU PAGE STYLES ===== */
+.menu-container {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 20px;
+    margin: 0 auto;
+    padding-top: 100px;
+
+    /* Elimina cualquier margin-top que haya aquí */
+}
+
+/* ===== CHARTS SECTION ===== */
+
+.charts-section {
+    display: flex;
+    gap: 24px;
+}
+
+.chart-card {
+    flex: 1;
+    background: rgba(238, 218, 218, 0.462);
+    border-radius: 20px;
+    padding: 28px 24px 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chart-title {
+    color: #bd0f0f;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.chart-wrapper {
+    width: 100%;
+    max-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== TOP NAVIGATION BAR ===== */
+.top-nav {
+    position: fixed;
+    top: 100px;
+    /* Debajo del divTitle */
+    left: 0;
+    width: 100%;
+    padding: 5px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    display: flex;
+    gap: clamp(5px, 5vw, 100px);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    z-index: 99;
+}
+
+.top-nav-btn {
+    text-decoration: none;
+    color: #bd0f0f;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.top-nav-btn:hover {
+    color: #c70303;
+    background: rgba(199, 3, 3, 0.08);
+}
+
+.top-nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: #c70303;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.top-nav-btn:hover::after {
+    width: 70%;
+}
+
+/* ===== USER MENU ===== */
+
+.user-menu {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 110;
+}
+
+.user-avatar {
+    font-size: 1.4rem;
+    background: #ffffff;
+    color: #c70303;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    user-select: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.user-menu:hover .user-avatar {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: -5px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    min-width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    padding: 10px;
+}
+
+/* Flechita del dropdown */
+.user-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 22px;
+    width: 12px;
+    height: 12px;
+    background: #ffffff;
+    transform: rotate(45deg);
+    border-radius: 2px 0 0 0;
+}
+
+.user-menu:hover .user-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.user-dropdown-header {
+    padding: 8px 12px 12px;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 8px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.user-dropdown-header .user-name {
+    font-weight: 700;
+    color: #333;
+    font-size: 14px;
+}
+
+.user-dropdown-header .user-role {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    color: #c70303;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.logout-btn:hover {
+    background: #fff0f0;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 680px) {
+    .charts-section {
+        flex-direction: column;
+    }
+
+    .nav-section {
+        gap: 12px;
+    }
+
+    .nav-btn {
+        min-width: 110px;
+        padding: 18px 10px;
+    }
+}
+
+/* ESTILOS PARA TABLAS DE DATOS */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ESTILOS PARA TABLAS DE DATOS*/
+.table-container {
+    padding: 1.5rem;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    margin-top: 1rem;
+}
+
+.data-table thead th {
+    padding: 12px 10px;
+    border-bottom: 2px solid #ddd;
+    background-color: #f8f9fa;
+    /* Color de fondo suave para la cabecera */
+    color: #333;
+    font-weight: bold;
+}
+
+.data-table tbody td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    color: #555;
+    transition: background-color 0.2s ease;
+}
+
+/* Efecto hover (iluminar la fila al pasar el ratón) */
+.data-table tbody tr:hover td {
+    background-color: #f1f5f9;
+}
+
+/* Colores para los estados */
+.status-green {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.status-orange {
+    color: #d97706;
+    font-weight: 600;
+}
+
+.status-red {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+
+/* DISPOSICIÓN DE FORMULARIOS (FILAS FLEXIBLES)*/
+.form-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+/* Hacer que los inputs crezcan por igual en una fila */
+.form-row .input-group {
+    flex: 1;
+    margin-bottom: 0;
+    /* Anula el margen inferior si ya lo tiene el row */
+}
+
+/* Modificadores para inputs que necesitan más espacio (ej: nombre del producto vs precio) */
+.form-row .flex-2 {
+    flex: 2;
+}
+
+/* Asegurar que el botón no ocupe todo el ancho si no se quiere */
+.btn-auto {
+    width: auto;
+    padding: 10px 30px;
+    margin-top: 1rem;
+}
+
+/* Responsividad: apilar las columnas en pantallas pequeñas */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-row .input-group {
+        margin-bottom: 1rem;
+    }
+
+}

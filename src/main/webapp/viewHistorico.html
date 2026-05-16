@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico - Edu-Gestión</title>
+    <link rel="icon" href="img/logo-salesianos2.png" type="image/png">
+    <link rel="stylesheet" href="css/Registro.css">
+    <link rel="stylesheet" href="css/Menu.css">
+    <link rel="stylesheet" href="css/Historico.css">
+    <script src="js/userInfo.js"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="divTitle">
+        <img src="img/SalesianosBaner.jpg" alt="Logo">
+        <div>
+            <h1 class="main-title">Histórico</h1>
+        </div>
+
+        <div class="user-menu">
+            <div class="user-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <div class="user-dropdown">
+                <div class="user-dropdown-header">
+                    <div class="user-name" id="user-name">Usuario</div>
+                    <div class="user-role" id="user-role">Cargando...</div>
+                </div>
+                <a href="LogoutServlet" class="logout-btn">Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAV -->
+    <nav class="top-nav">
+        <a href="viewMenu.html" class="top-nav-btn">Menú</a>
+        <a href="viewPresupuesto.html" class="top-nav-btn">Presupuestos</a>
+        <a href="viewOrdenes.html" class="top-nav-btn">Órdenes de compra</a>
+        <a href="viewProveedores.html" class="top-nav-btn">Proveedores</a>
+        <a href="viewHistorico.html" class="top-nav-btn">Histórico</a>
+        <a href="viewAdminUsuarios.html" class="top-nav-btn admin-only" style="display:none;">Registro de usuarios</a>
+    </nav>
+
+    <div class="menu-container">
+
+        <!-- FILTROS -->
+        <div class="chart-card">
+            <h2 class="chart-title">Filtros</h2>
+            <div class="filtros-row">
+
+                <!-- Selector Año (todos) -->
+                <div class="filtro-item">
+                    <label class="filtro-label">Año</label>
+                    <select id="select-anio" class="filtro-select">
+                        <option>Cargando...</option>
+                    </select>
+                </div>
+
+                <!-- Selector Departamento (solo admin/contable) -->
+                <div id="dept-filter-container" class="filtro-item" style="display: none;">
+                    <label class="filtro-label">Departamento</label>
+                    <select id="select-dept" class="filtro-select">
+                        <option value="">Seleccionar departamento...</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BANNER INFO -->
+        <div id="info-vista" class="info-vista-banner" style="display: none;"></div>
+
+        <!-- PRESUPUESTOS -->
+        <div class="chart-card">
+            <h2 class="chart-title">Presupuestos del Año</h2>
+            <div style="padding: 1.5rem; overflow-x: auto;">
+                <table class="tabla-historico">
+                    <thead>
+                        <tr>
+                            <th>Departamento</th>
+                            <th>Asignado</th>
+                            <th>Gastado</th>
+                            <th>Restante</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-presupuestos">
+                        <tr>
+                            <td colspan="4" class="tabla-vacia">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PLANES DE INVERSIÓN -->
+        <div class="chart-card">
+            <h2 class="chart-title">Planes de Inversión del Año</h2>
+            <div style="padding: 1.5rem; overflow-x: auto;">
+                <table class="tabla-historico">
+                    <thead>
+                        <tr>
+                            <th>Departamento</th>
+                            <th>Asignado</th>
+                            <th>Gastado</th>
+                            <th>Restante</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-planes">
+                        <tr>
+                            <td colspan="4" class="tabla-vacia">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ÓRDENES DE COMPRA -->
+        <div class="chart-card">
+            <h2 class="chart-title">Órdenes de Compra del Año</h2>
+            <div style="padding: 1.5rem; overflow-x: auto;">
+                <table class="tabla-historico">
+                    <thead>
+                        <tr>
+                            <th>Nº Orden</th>
+                            <th>Referencia</th>
+                            <th>Descripción</th>
+                            <th>Fecha</th>
+                            <th>Importe</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-ordenes">
+                        <tr>
+                            <td colspan="6" class="tabla-vacia">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/Historico.js"></script>
+
+</body>
+
+</html>
